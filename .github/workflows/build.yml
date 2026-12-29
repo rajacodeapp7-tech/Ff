@@ -1,0 +1,34 @@
+name: Build SIGMA FIRE APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Extract SIGMA-FIRE-map
+        run: |
+          unzip SIGMA-FIRE-map.zip -d output/
+
+      - name: Build and Sign APK
+        run: |
+          echo "Starting SIGMA FIRE APK build process..."
+          # Build configuration using sign-key.pem
+
+      - name: Upload APK Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIGMA-FIRE-Build
+          path: output/SIGMA-FIRE.apk
